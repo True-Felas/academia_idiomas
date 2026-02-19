@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Facturación -->
+    <record id="view_facturacion_list" model="ir.ui.view">
+        <field name="name">academia.facturacion.list</field>
+        <field name="model">academia.facturacion</field>
+        <field name="arch" type="xml">
+            <list string="Facturas">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="concepto"/>
+                <field name="cantidad"/>
+                <field name="fecha_emision"/>
+                <field name="fecha_pago"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Facturación -->
+    <record id="view_facturacion_form" model="ir.ui.view">
+        <field name="name">academia.facturacion.form</field>
+        <field name="model">academia.facturacion</field>
+        <field name="arch" type="xml">
+            <form string="Factura">
+                <header>
+                    <button name="action_marcar_pagada" string="Marcar como Pagada" 
+                            type="object" class="oe_highlight" 
+                            invisible="estado != 'pendiente'"/>
+                    <button name="action_marcar_vencida" string="Marcar como Vencida" 
+                            type="object" 
+                            invisible="estado != 'pendiente'"/>
+                    <field name="estado" widget="statusbar" 
+                           statusbar_visible="pendiente,pagada"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="alumno_id"/>
+                            <field name="sesion_id"/>
+                            <field name="fecha_emision"/>
+                            <field name="fecha_vencimiento"/>
+                            <field name="fecha_pago"/>
+                        </group>
+                        <group>
+                            <field name="metodo_pago"/>
+                            <field name="iva"/>
+                            <field name="base_imponible"/>
+                            <field name="importe_iva"/>
+                            <field name="cantidad"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="concepto" placeholder="Descripción del concepto de la factura"/>
+                    </group>
+                    <group>
+                        <field name="notas" placeholder="Notas adicionales"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de Búsqueda de Facturación -->
+    <record id="view_facturacion_search" model="ir.ui.view">
+        <field name="name">academia.facturacion.search</field>
+        <field name="model">academia.facturacion</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Facturas">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="concepto"/>
+                <separator/>
+                <filter string="Pendiente" name="pendiente" domain="[('estado', '=', 'pendiente')]"/>
+                <filter string="Pagada" name="pagada" domain="[('estado', '=', 'pagada')]"/>
+                <filter string="Vencida" name="vencida" domain="[('estado', '=', 'vencida')]"/>
+                <filter string="Cancelada" name="cancelada" domain="[('estado', '=', 'cancelada')]"/>
+                <separator/>
+                <filter string="Estado" name="group_estado" context="{'group_by': 'estado'}"/>
+                <filter string="Alumno" name="group_alumno" context="{'group_by': 'alumno_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de Facturación -->
+    <record id="view_facturacion_kanban" model="ir.ui.view">
+        <field name="name">academia.facturacion.kanban</field>
+        <field name="model">academia.facturacion</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="estado" class="o_kanban_small_column" quick_create="false">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="cantidad"/>
+                <field name="fecha_pago"/>
+                <field name="estado"/>
+                <field name="metodo_pago"/>
+                <progressbar field="estado" colors='{"pendiente": "warning", "pagada": "success", "vencida": "danger", "cancelada": "muted"}'/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <div class="o_primary"><strong><field name="name"/></strong></div>
+                                    <div class="o_secondary"><field name="alumno_id"/></div>
+                                </div>
+                            </div>
+                            <div class="o_kanban_card_content">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <strong class="text-success"><field name="cantidad"/> €</strong>
+                                    </div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-6">
+                                        <i class="fa fa-calendar" title="Fecha"/> <field name="fecha_pago"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <i class="fa fa-credit-card" title="Método"/> <field name="metodo_pago"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista Graph de Facturación -->
+    <record id="view_facturacion_graph" model="ir.ui.view">
+        <field name="name">academia.facturacion.graph</field>
+        <field name="model">academia.facturacion</field>
+        <field name="arch" type="xml">
+            <graph string="Análisis de Facturación" type="bar">
+                <field name="fecha_pago" interval="month"/>
+                <field name="cantidad" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Vista Pivot de Facturación -->
+    <record id="view_facturacion_pivot" model="ir.ui.view">
+        <field name="name">academia.facturacion.pivot</field>
+        <field name="model">academia.facturacion</field>
+        <field name="arch" type="xml">
+            <pivot string="Tabla Dinámica de Facturación">
+                <field name="alumno_id" type="row"/>
+                <field name="estado" type="col"/>
+                <field name="cantidad" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Acción de Facturación -->
+    <record id="action_facturacion" model="ir.actions.act_window">
+        <field name="name">Facturación</field>
+        <field name="res_model">academia.facturacion</field>
+        <field name="view_mode">kanban,list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_facturacion_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crear una nueva factura
+            </p>
+        </field>
+    </record>
+
+    <!-- Secuencia para numeración automática de facturas -->
+    <record id="seq_facturacion" model="ir.sequence">
+        <field name="name">Facturación Academia</field>
+        <field name="code">academia.facturacion</field>
+        <field name="prefix">FAC-</field>
+        <field name="padding">5</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>

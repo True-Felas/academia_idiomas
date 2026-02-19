@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_matricula_list" model="ir.ui.view">
+        <field name="name">academia.matricula.list</field>
+        <field name="model">academia.matricula</field>
+        <field name="arch" type="xml">
+            <list decoration-info="estado == 'borrador'" 
+                  decoration-success="estado == 'pagada'" 
+                  decoration-warning="estado == 'confirmada'"
+                  decoration-muted="estado == 'cancelada'">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="sesion_id"/>
+                <field name="fecha_matricula"/>
+                <field name="importe_final"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de Matrículas -->
+    <record id="view_matricula_kanban" model="ir.ui.view">
+        <field name="name">academia.matricula.kanban</field>
+        <field name="model">academia.matricula</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="estado" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="sesion_id"/>
+                <field name="fecha_matricula"/>
+                <field name="importe_final"/>
+                <field name="estado"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <div class="o_primary"><strong><field name="name"/></strong></div>
+                                    <div class="o_secondary"><field name="alumno_id"/></div>
+                                </div>
+                            </div>
+                            <div class="o_kanban_card_content">
+                                <div><i class="fa fa-graduation-cap" title="Sesión"/> <field name="sesion_id"/></div>
+                                <div class="mt-2">
+                                    <strong><field name="importe_final"/> €</strong>
+                                </div>
+                                <div class="text-muted">
+                                    <i class="fa fa-calendar" title="Fecha"/> <field name="fecha_matricula"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista de Formulario de Matrícula -->
+    <record id="view_matricula_form" model="ir.ui.view">
+        <field name="name">academia.matricula.form</field>
+        <field name="model">academia.matricula</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirmar" string="Confirmar" type="object" invisible="estado != 'borrador'" class="oe_highlight"/>
+                    <button name="action_marcar_pagada" string="Marcar como Pagada" type="object" invisible="estado != 'confirmada'" class="oe_highlight"/>
+                    <button name="action_cancelar" string="Cancelar" type="object" invisible="estado in ['pagada', 'cancelada']"/>
+                    <field name="estado" widget="statusbar" statusbar_visible="borrador,confirmada,pagada"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="alumno_id"/>
+                            <field name="sesion_id"/>
+                            <field name="fecha_matricula"/>
+                        </group>
+                        <group>
+                            <field name="importe"/>
+                            <field name="descuento"/>
+                            <field name="importe_final"/>
+                            <field name="facturacion_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notas">
+                            <field name="notas"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_matricula" model="ir.actions.act_window">
+        <field name="name">Matrículas</field>
+        <field name="res_model">academia.matricula</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <record id="seq_matricula" model="ir.sequence">
+        <field name="name">Matrícula Academia</field>
+        <field name="code">academia.matricula</field>
+        <field name="prefix">MAT-</field>
+        <field name="padding">5</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>

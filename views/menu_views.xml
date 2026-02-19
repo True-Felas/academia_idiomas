@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú Principal -->
+    <menuitem id="menu_academia_root" 
+              name="Academia de Idiomas" 
+              sequence="10"/>
+
+    <!-- Menú Cursos -->
+    <menuitem id="menu_academia_cursos" 
+              name="Cursos" 
+              parent="menu_academia_root" 
+              sequence="10"/>
+    
+    <menuitem id="menu_academia_curso" 
+              name="Cursos" 
+              parent="menu_academia_cursos" 
+              action="action_curso" 
+              sequence="10"/>
+    
+    <menuitem id="menu_academia_sesion" 
+              name="Sesiones" 
+              parent="menu_academia_cursos" 
+              action="action_sesion" 
+              sequence="20"/>
+    
+    <menuitem id="menu_academia_clase" 
+              name="Clases" 
+              parent="menu_academia_cursos" 
+              action="action_clase" 
+              sequence="30"/>
+
+    <!-- Menú Personas -->
+    <menuitem id="menu_academia_personas" 
+              name="Personas" 
+              parent="menu_academia_root" 
+              sequence="20"/>
+    
+    <menuitem id="menu_academia_alumno" 
+              name="Alumnos" 
+              parent="menu_academia_personas" 
+              action="action_alumno" 
+              sequence="10"/>
+    
+    <menuitem id="menu_academia_profesor" 
+              name="Profesores" 
+              parent="menu_academia_personas" 
+              action="action_profesor" 
+              sequence="20"/>
+
+    <!-- Menú Facturación -->
+    <menuitem id="menu_academia_facturacion_root" 
+              name="Facturación" 
+              parent="menu_academia_root" 
+              sequence="30"/>
+    
+    <menuitem id="menu_academia_matricula" 
+              name="Matrículas" 
+              parent="menu_academia_facturacion_root" 
+              action="action_matricula" 
+              sequence="5"/>
+    
+    <menuitem id="menu_academia_facturacion" 
+              name="Facturas" 
+              parent="menu_academia_facturacion_root" 
+              action="action_facturacion" 
+              sequence="10"/>
+</odoo>

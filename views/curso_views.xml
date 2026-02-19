@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Curso -->
+    <record id="view_curso_list" model="ir.ui.view">
+        <field name="name">academia.curso.list</field>
+        <field name="model">academia.curso</field>
+        <field name="arch" type="xml">
+            <list string="Cursos">
+                <field name="name"/>
+                <field name="idioma"/>
+                <field name="nivel"/>
+                <field name="precio"/>
+                <field name="numero_sesiones"/>
+                <field name="activo"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Curso -->
+    <record id="view_curso_form" model="ir.ui.view">
+        <field name="name">academia.curso.form</field>
+        <field name="model">academia.curso</field>
+        <field name="arch" type="xml">
+            <form string="Curso">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="idioma"/>
+                            <field name="nivel"/>
+                            <field name="precio"/>
+                        </group>
+                        <group>
+                            <field name="duracion_horas"/>
+                            <field name="activo"/>
+                            <field name="numero_sesiones"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripción">
+                            <field name="descripcion"/>
+                        </page>
+                        <page string="Profesores">
+                            <field name="profesor_ids">
+                                <list>
+                                    <field name="nombre_completo"/>
+                                    <field name="especialidad"/>
+                                    <field name="titulacion"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Sesiones">
+                            <field name="sesion_ids">
+                                <list>
+                                    <field name="fecha_inicio"/>
+                                    <field name="fecha_fin"/>
+                                    <field name="numero_alumnos"/>
+                                    <field name="asientos_disponibles"/>
+                                    <field name="estado"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de Curso -->
+    <record id="view_curso_kanban" model="ir.ui.view">
+        <field name="name">academia.curso.kanban</field>
+        <field name="model">academia.curso</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="nivel"/>
+                <field name="precio"/>
+                <field name="idioma"/>
+                <field name="activo"/>
+                <field name="numero_sesiones"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <div class="o_primary">
+                                        <strong><field name="name"/></strong>
+                                    </div>
+                                    <div class="o_secondary">
+                                        <span class="badge badge-pill badge-info">
+                                            <i class="fa fa-language" title="Idioma"/> <field name="idioma"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_kanban_card_content">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span class="badge badge-success"><field name="nivel"/></span>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <strong><field name="precio"/> €</strong>
+                                    </div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-12">
+                                        <i class="fa fa-calendar" title="Sesiones"/> <field name="numero_sesiones"/> sesiones
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_kanban_card_footer">
+                                <field name="activo" widget="boolean_toggle"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista Graph de Cursos -->
+    <record id="view_curso_graph" model="ir.ui.view">
+        <field name="name">academia.curso.graph</field>
+        <field name="model">academia.curso</field>
+        <field name="arch" type="xml">
+            <graph string="Análisis de Cursos" type="bar">
+                <field name="idioma"/>
+                <field name="numero_sesiones" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Vista Pivot de Cursos -->
+    <record id="view_curso_pivot" model="ir.ui.view">
+        <field name="name">academia.curso.pivot</field>
+        <field name="model">academia.curso</field>
+        <field name="arch" type="xml">
+            <pivot string="Tabla Dinámica de Cursos">
+                <field name="idioma" type="row"/>
+                <field name="nivel" type="col"/>
+                <field name="precio" type="measure"/>
+                <field name="numero_sesiones" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Acción de Curso -->
+    <record id="action_curso" model="ir.actions.act_window">
+        <field name="name">Cursos</field>
+        <field name="res_model">academia.curso</field>
+        <field name="view_mode">kanban,list,form,graph,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crear un nuevo curso
+            </p>
+        </field>
+    </record>
+</odoo>
